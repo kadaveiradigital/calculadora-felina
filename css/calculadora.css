@@ -1,0 +1,683 @@
+/*====================================================
+RICAURTE MASCOTAS
+Calculadora de Estancia
+====================================================*/
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --verde: #2e7d32;
+  --verdeHover: #1b5e20;
+
+  --azul: #3f51b5;
+
+  --blanco: #ffffff;
+
+  --texto: #333;
+
+  --gris: #777;
+
+  --borde: #dcdcdc;
+
+  --sombra: 0 15px 40px rgba(0, 0, 0, 0.15);
+
+  --radio: 18px;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+
+  background: #edf4ee;
+
+  min-height: 100vh;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  overflow-x: hidden;
+}
+
+/*======================
+FONDO
+=======================*/
+
+.fondo {
+  position: fixed;
+
+  inset: 0;
+
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)),
+    url("https://ricaurtemascotas.free.nf/assets/images/FondoGaleria.jpg");
+
+  background-size: cover;
+
+  background-position: center;
+
+  filter: blur(10px);
+
+  transform: scale(1.08);
+
+  z-index: -2;
+}
+
+/*======================
+CONTENEDOR
+=======================*/
+
+.contenedor {
+  width: 100%;
+
+  max-width: 620px;
+
+  padding: 25px;
+}
+
+/*======================
+TARJETA
+=======================*/
+
+.card {
+  background: rgba(255, 255, 255, 0.9);
+
+  backdrop-filter: blur(18px);
+
+  border-radius: var(--radio);
+
+  box-shadow: var(--sombra);
+
+  padding: 40px;
+
+  animation: aparecer 0.45s;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+}
+
+/*======================
+LOGO
+=======================*/
+
+.logo {
+  display: block;
+
+  width: 120px;
+
+  margin: auto;
+
+  margin-bottom: 20px;
+}
+
+/*======================
+TEXTOS
+=======================*/
+
+h1,
+h2 {
+  color: var(--verde);
+
+  text-align: center;
+
+  margin-bottom: 12px;
+}
+
+h3 {
+  color: var(--verde);
+
+  margin-bottom: 20px;
+}
+
+.descripcion {
+  color: #666;
+
+  line-height: 1.7;
+
+  text-align: center;
+
+  margin-bottom: 28px;
+}
+
+/*======================
+FORMULARIO
+=======================*/
+
+.grupo {
+  margin-bottom: 22px;
+}
+
+.campo-contrasena {
+  position: relative;
+}
+
+.campo-contrasena input {
+  padding-right: 52px;
+}
+
+.boton-ver-clave {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  padding: 7px;
+  place-items: center;
+  border-radius: 8px;
+  background: transparent;
+  color: #666;
+  transform: translateY(-50%);
+}
+
+.boton-ver-clave:hover {
+  background: rgba(46, 125, 50, 0.1);
+  color: var(--verde);
+  transform: translateY(-50%);
+}
+
+.icono-ojo {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.icono-ojo-oculto {
+  display: none;
+}
+
+.boton-ver-clave[aria-pressed="true"] .icono-ojo-visible {
+  display: none;
+}
+
+.boton-ver-clave[aria-pressed="true"] .icono-ojo-oculto {
+  display: block;
+}
+
+label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  font-weight: 600;
+
+  color: #555;
+}
+
+input {
+  width: 100%;
+
+  padding: 14px;
+
+  border: 1px solid var(--borde);
+
+  border-radius: 12px;
+
+  outline: none;
+
+  font-size: 16px;
+
+  transition: 0.25s;
+}
+
+input:focus {
+  border-color: var(--verde);
+
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.18);
+}
+
+/*======================
+BOTONES
+=======================*/
+
+button {
+  width: 100%;
+
+  padding: 15px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  cursor: pointer;
+
+  font-size: 17px;
+
+  font-weight: 600;
+
+  background: var(--verde);
+
+  color: white;
+
+  transition: 0.25s;
+}
+
+button:hover {
+  background: var(--verdeHover);
+
+  transform: translateY(-2px);
+}
+
+/*======================
+MENSAJES
+=======================*/
+
+.mensaje {
+  text-align: center;
+
+  margin-top: 15px;
+
+  font-weight: 600;
+
+  min-height: 24px;
+
+  color: #d32f2f;
+}
+
+/*======================
+WHATSAPP
+=======================*/
+
+.botonWhatsapp,
+.botonNuevo {
+  display: block;
+
+  width: 85%;
+
+  max-width: 360px;
+
+  margin: 18px auto;
+
+  padding: 14px 22px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  font-size: 16px;
+
+  font-weight: 600;
+
+  text-align: center;
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+.botonWhatsapp {
+  background: #25d366;
+
+  color: #fff;
+
+  text-decoration: none;
+}
+
+.botonWhatsapp:hover {
+  transform: translateY(-2px);
+
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+.botonNuevo {
+  background: #2d6cdf;
+
+  color: #fff;
+}
+
+.botonNuevo:hover {
+  transform: translateY(-2px);
+
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+/*======================
+RESULTADOS
+=======================*/
+
+.resultado {
+  margin-top: 35px;
+
+  border-top: 2px dashed #ddd;
+
+  padding-top: 25px;
+}
+
+.fila {
+  display: flex;
+
+  justify-content: space-between;
+
+  margin-bottom: 15px;
+
+  font-size: 16px;
+}
+
+.fila strong {
+  color: var(--verde);
+}
+
+.total {
+  font-size: 22px;
+
+  margin-top: 15px;
+
+  font-weight: 700;
+}
+
+hr {
+  margin: 18px 0;
+
+  border: none;
+
+  border-top: 1px solid #ddd;
+}
+
+.nota {
+  margin-top: 20px;
+
+  font-size: 14px;
+
+  color: #777;
+
+  line-height: 1.6;
+}
+
+/*======================
+BOTON WHATSAPP
+=======================*/
+
+.botonWhatsapp {
+  display: block;
+
+  text-align: center;
+
+  margin-top: 30px;
+
+  background: #25d366;
+
+  color: white;
+
+  padding: 15px;
+
+  border-radius: 12px;
+
+  text-decoration: none;
+
+  font-weight: 600;
+
+  transition: 0.25s;
+}
+
+.botonWhatsapp:hover {
+  background: #1ea952;
+}
+
+/*======================
+LOADER
+=======================*/
+
+.loader {
+  position: fixed;
+
+  inset: 0;
+
+  background: rgba(255, 255, 255, 0.65);
+
+  backdrop-filter: blur(5px);
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+}
+
+.spinner {
+  width: 70px;
+
+  height: 70px;
+
+  border: 7px solid #ddd;
+
+  border-top: 7px solid var(--verde);
+
+  border-radius: 50%;
+
+  animation: girar 1s linear infinite;
+}
+
+@keyframes girar {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/*======================
+UTILIDADES
+=======================*/
+
+.oculto {
+  display: none;
+}
+
+/*======================
+RESPONSIVE
+=======================*/
+
+@media (max-width: 650px) {
+  .card {
+    padding: 25px;
+  }
+
+  .logo {
+    width: 90px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+
+  button {
+    font-size: 16px;
+  }
+
+  .total {
+    font-size: 20px;
+  }
+}
+/*======================================
+SUBTÍTULOS
+======================================*/
+
+.subtitulo {
+  margin: 25px 0 18px;
+
+  color: var(--verde);
+
+  font-size: 20px;
+}
+
+/*======================================
+LISTAS
+======================================*/
+
+.nota ul {
+  margin-top: 10px;
+
+  margin-left: 20px;
+}
+
+.nota li {
+  margin-bottom: 6px;
+
+  line-height: 1.5;
+}
+#rangoFechas {
+  width: 100%;
+
+  padding: 16px;
+
+  font-size: 18px;
+
+  border-radius: 12px;
+
+  border: 2px solid #2fa94e;
+
+  cursor: pointer;
+
+  background: white;
+}
+
+.flatpickr-calendar {
+  font-size: 15px;
+}
+
+.flatpickr-day.selected {
+  background: #2fa94e;
+
+  border-color: #2fa94e;
+}
+
+.flatpickr-day.startRange,
+.flatpickr-day.endRange {
+  background: #1b7d38;
+}
+/*======================================
+  BLOQUE FECHAS
+======================================*/
+
+.grupo-fechas {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 24px;
+}
+
+.campo-fecha {
+  display: flex;
+
+  flex-direction: column;
+}
+
+.campo-fecha label {
+  margin-bottom: 10px;
+
+  font-weight: 600;
+}
+
+.campo-fecha:first-child {
+  margin-bottom: 10px;
+}
+.info-noches {
+  margin-top: 28px;
+
+  margin-bottom: 28px;
+
+  padding: 16px;
+
+  border-radius: 12px;
+
+  background: #f5f8f5;
+
+  text-align: center;
+
+  font-size: 18px;
+
+  font-weight: 600;
+}
+.cabeceraPresupuesto {
+  background: linear-gradient(135deg, #2e7d32, #43a047, #66bb6a);
+
+  color: #fff;
+
+  text-align: center;
+
+  padding: 18px;
+
+  border-radius: 14px;
+
+  margin: 0 0 25px 0;
+
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+
+  font-size: 1.5rem;
+
+  font-weight: 700;
+}
+
+.cabeceraPresupuesto span {
+  display: block;
+
+  margin-top: 6px;
+
+  font-size: 1rem;
+
+  font-weight: 400;
+
+  opacity: 0.95;
+}
+
+/*======================================
+  APP MÓVIL (PWA)
+======================================*/
+
+body {
+  min-height: 100dvh;
+  align-items: flex-start;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.contenedor {
+  margin: auto 0;
+  padding: calc(16px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right))
+    calc(16px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+}
+
+.loader.oculto {
+  display: none;
+}
+
+.fila {
+  gap: 12px;
+}
+
+.fila strong {
+  text-align: right;
+}
+
+.resultado {
+  margin-top: 0;
+  border-top: none;
+  padding-top: 0;
+}
