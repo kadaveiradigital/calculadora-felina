@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<title>Calculadora de Estancia | Ricaurte Mascotas</title>
+
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+
+<meta name="theme-color" content="#2e7d32">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Calc. Felina">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+<meta name="robots" content="noindex,nofollow">
+
+<link rel="stylesheet" href="recursos/flatpickr/flatpickr.min.css">
+<link rel="stylesheet" href="css/calculadora.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+</head>
+
+<body>
+
+<div class="fondo"></div>
+
+<div class="contenedor">
+
+    <!-- CALCULADORA -->
+
+    <section id="calculadoraBox" class="card">
+      <div id="formularioPresupuesto">
+
+        <h2>
+
+            Calcula tu presupuesto
+
+        </h2>
+
+        <div class="grupo">
+
+            <label>
+
+                Número de gatos
+
+            </label>
+
+            <input
+                id="gatos"
+                type="number"
+                min="1"
+                max="50"
+                value="1">
+
+        </div>
+
+       <div class="grupo-fechas">
+
+    <div class="campo-fecha">
+
+        <label for="entrada">
+            📅 Fecha de entrada
+        </label>
+
+        <input
+            type="text"
+            id="entrada"
+            placeholder="Seleccione la fecha de entrada"
+            readonly
+            required>
+
+    </div>
+
+    <div class="campo-fecha">
+
+        <label for="salida">
+            📅 Fecha de salida
+        </label>
+
+        <input
+            type="text"
+            id="salida"
+            placeholder="Seleccione la fecha de salida"
+            readonly
+            required>
+
+    </div>
+
+</div>
+
+<div class="info-noches">
+
+    🌙 Estancia:
+
+    <span id="textoNoches">
+
+        Seleccione las fechas
+
+    </span>
+
+</div>
+
+<input
+    type="hidden"
+    id="noches"
+    value="0">
+
+        <button id="btnCalcular">
+
+            Calcular presupuesto
+
+        </button>
+
+
+
+</div>
+
+      <!-- RESULTADO -->
+
+     
+
+<div id="resultado" class="resultado oculto">
+
+    <h3 class="cabeceraPresupuesto">
+
+    Guardería Felina Ricaurte Mascotas
+
+    <span>Presupuesto estimado</span>
+
+</h3>
+
+  <div class="fila">
+    <span>Número de gatos</span>
+    <strong id="rGatos">0</strong>
+</div>
+
+<div class="fila">
+    <span>Fecha de entrada</span>
+    <strong id="rEntrada">-</strong>
+</div>
+
+<div class="fila">
+    <span>Fecha de salida</span>
+    <strong id="rSalida">-</strong>
+</div>
+
+<div class="fila">
+    <span>Noches de estancia</span>
+    <strong id="rNoches">0</strong>
+</div>
+
+    <div class="fila">
+        <span>Tarifa aplicada</span>
+        <strong id="rTarifa">$0</strong>
+    </div>
+
+    <hr>
+
+    <h4 class="subtitulo">
+        Desglose
+    </h4>
+
+    <div class="fila">
+        <span>Precio por gato</span>
+        <strong id="rPrecioGato">$0</strong>
+    </div>
+
+    <div class="fila">
+        <span>Total por cada gato</span>
+        <strong id="rTotalGato">$0</strong>
+    </div>
+
+    <div class="fila">
+        <span>Total de todos los gatos</span>
+        <strong id="rSubtotal">$0</strong>
+    </div>
+
+    <hr>
+
+    <div class="fila total">
+        <span>TOTAL</span>
+        <strong id="rTotal">$0</strong>
+    </div>
+
+    <div class="nota">
+
+        <strong>El cálculo incluye:</strong>
+
+        <ul>
+
+            <li>Alojamiento durante toda la estancia.</li>
+
+            <li>Limpieza diaria.</li>
+
+            <li>Supervisión de los gatos.</li>
+
+            <li>Comida húmeda dos veces al día.</li>
+
+        </ul>
+
+        <br>
+
+        <strong>No incluye:</strong>
+
+        <ul>
+
+            <li>Medicamentos.</li>
+
+            <li>Servicios veterinarios.</li>
+
+            <li>Transporte.</li>
+
+            <li>Otros servicios especiales.</li>
+
+        </ul>
+
+    </div>
+
+    <a
+        id="btnWhatsapp"
+        class="botonWhatsapp"
+        target="_blank">
+
+        Reservar por WhatsApp
+
+    </a>
+<button id="btnNuevoCalculo" class="botonNuevo">
+
+    Calcular nuevo presupuesto
+
+</button>
+<br/><br/><p style="font-size: 0.8rem;">* Presupuesto orientativo. La reserva estará sujeta a disponibilidad de plazas y será confirmada por Ricaurte Mascotas mediante WhatsApp.</p>
+</div>
+
+
+    </section>
+
+</div>
+
+<div id="loader" class="loader oculto">
+
+    <div class="spinner"></div>
+
+</div>
+<script src="recursos/flatpickr/flatpickr.min.js"></script>
+<script src="js/calculadora.js"></script>
+
+</body>
+
+</html>
